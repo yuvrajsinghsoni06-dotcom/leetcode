@@ -1,12 +1,15 @@
 class Solution:
     def reverseString(self, s: List[str]) -> None:
-        fst = 0
-        lst = len(s)
-        while lst > fst:
-            s[fst] , s[lst-1] = s[lst-1] , s[fst]
-            fst += 1
-            lst -= 1
+        n = len(s)
+        first = 0
+        last = n-1
+        while first < last:
+            s[first],s[last] = s[last],s[first]
+            first +=1
+            last -=1
         return s
+
+        
 
         
         
