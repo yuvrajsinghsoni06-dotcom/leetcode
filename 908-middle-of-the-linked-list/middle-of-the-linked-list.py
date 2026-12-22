@@ -5,20 +5,11 @@
 #         self.next = next
 class Solution:
     def middleNode(self, head: ListNode | None) -> ListNode | None:
-        arr = []
-        curr = head
-        while curr:
-            arr.append(curr.val)
-            curr = curr.next
+        slow = head
+        fast = head
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
 
-        mid = len(arr) // 2
-
-        dummy = ListNode(0)
-        tail = dummy
-
-        for val in arr[mid:]:
-            tail.next = ListNode(val)
-            tail = tail.next
-
-        return dummy.next
-            
+        return slow
+        
