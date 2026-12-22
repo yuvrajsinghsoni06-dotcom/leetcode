@@ -1,0 +1,24 @@
+class Solution:
+    def searchMatrix(self, matrix: list[list[int]], target: int) -> bool:
+
+        if not matrix or not matrix[0]:
+            return False
+        row = len(matrix)
+        cols = len(matrix[0])
+
+        low = 0
+        high = row * cols - 1
+        
+        while low <= high:
+            mid = low + (high - low) // 2
+            
+            r = mid // cols
+            c = mid % cols
+
+            if matrix[r][c] == target:
+              return True
+            elif matrix[r][c] > target:
+              high = mid -1
+            else:
+              low = mid + 1
+        return False
